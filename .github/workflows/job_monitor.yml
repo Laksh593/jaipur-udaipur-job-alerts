@@ -1,0 +1,38 @@
+name: Hourly Job Monitor
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # Runs every hour at :07 (less queue delay than :00)
+  workflow_dispatch:       # Lets you trigger a test run manually
+
+concurrency:
+  group: job-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore seen jobs cache
+        uses: actions/cache@v4
+        with:
+          path: seen_jobs.json
+          key: seen-jobs-${{ github.run_id }}
+          restore-keys: |
+            seen-jobs-
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run job monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
