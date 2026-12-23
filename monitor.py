@@ -26,20 +26,21 @@ INCLUDE_RE = re.compile(
     r"(software|full[\s-]?stack|back[\s-]?end|front[\s-]?end|web|application|app|mobile|android|ios|flutter|react[\s-]?native|"
     r"python|java|j2ee|spring[\s-]?boot|\.net|dotnet|c#|asp\.net|node\.?js|javascript|typescript|react|angular|vue|"
     r"php|laravel|mern|mean|django|flask|fastapi|ruby|golang|go|rust|c\+\+|"
-    r"ai/?ml|ai|ml|machine\s+learning|deep\s+learning|generative\s+ai|gen\s*ai|applied\s+ai|llm|nlp|computer\s+vision|data|"
+    r"ai/?ml|ai|ml|machine\s+learning|deep\s+learning|generative\s+ai|gen\s*ai|applied\s+ai|llm|nlp|computer\s+vision|data|data\s+science|"
     r"cloud|devops|qa|automation|test|salesforce|sap|sql|database|cyber\s*security)"
     r"[\s\-/]*(development|engineering)?[\s\-/]*"
-    r"(engineer|developer|programmer|trainee|intern|sde|associate|analyst)"
-    r"|graduate\s+(engineer|software)\s+trainee"
+    r"(engineer|developer|programmer|scientist|trainee|intern|sde|associate|analyst)"
+    r"|data\s+scientist(\s+i|\s+1|\s+trainee|\s+intern)?"
+    r"|applied\s+scientist|research\s+scientist"
+    r"|graduate\s+(engineer|software|data)\s+trainee"
     r"|software\s+engineer\s+(i|1|trainee)\b"
     r"|sde[\s-]?1\b"
-    r"|associate\s+(software|system|technology|engineer|developer)\b"
-    r"|junior\s+(software|developer|engineer|programmer)\b"
-    r"|fresher\s+(developer|engineer|it|software)\b"
+    r"|associate\s+(software|system|technology|data|engineer|developer|scientist)\b"
+    r"|junior\s+(software|developer|engineer|programmer|data\s+scientist)\b"
+    r"|fresher\s+(developer|engineer|it|software|data\s+scientist)\b"
     r")\b",
     re.I,
 )
-
 # Filters out senior/experienced roles and unrelated departments
 EXCLUDE_RE = re.compile(
     r"\b(senior|sr\.?|lead|principal|staff|architect|manager|head|director|vp|chief|"
